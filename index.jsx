@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
 import { 
     LayoutDashboard, FileText, History, Users, BarChart3, Settings, LogOut, Plus, Trash2, Save, 
     TrendingUp, Wallet, Award, Search, CheckCircle, AlertCircle, Menu, X, ChevronRight, ChevronLeft, 
@@ -10,6 +11,7 @@ import {
 import { 
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area, Legend 
 } from 'recharts';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 // Removed jsPDF import to fix build error
 // import { jsPDF } from 'jspdf';
 
@@ -2135,6 +2137,15 @@ export default function App() {
                 </div>
                 {notification && <div className={`fixed bottom-8 right-8 z-50 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-slideUp backdrop-blur-xl border border-white/10 ${notification.type === 'error' ? 'bg-red-500/20 text-red-200' : 'bg-emerald-500/20 text-emerald-200'}`}><div><p className="font-bold text-white">{notification.type === 'error' ? 'Erreur' : 'Succès'}</p><p className="text-sm opacity-80">{notification.msg}</p></div></div>}
             </main>
+            <SpeedInsights />
         </div>
     );
+}
+
+
+// Render the App
+const container = document.getElementById('root');
+if (container) {
+    const root = createRoot(container);
+    root.render(<App />);
 }
